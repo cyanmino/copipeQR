@@ -1,0 +1,243 @@
+.app-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 20%, #e0f2fe 0, transparent 20%),
+    radial-gradient(circle at 80% 0, #f1f5f9 0, transparent 25%),
+    #f8fafc;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hero {
+  text-align: center;
+  display: grid;
+  gap: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 4vw, 36px);
+  color: #0f172a;
+  margin: 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #2563eb;
+  font-weight: 700;
+  font-size: 12px;
+  margin: 0;
+}
+
+.subhead {
+  color: #475569;
+  margin: 0 auto;
+  max-width: 720px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 28px;
+  display: grid;
+  gap: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field.wide {
+  grid-column: span 2;
+}
+
+.field-label {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  padding: 12px 14px;
+  font-size: 16px;
+  background: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background: #fff;
+}
+
+.primary-btn,
+.ghost-btn {
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease,
+    color 0.2s ease;
+}
+
+.primary-btn {
+  background: #2563eb;
+  color: white;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.24);
+}
+
+.primary-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ghost-btn {
+  background: #0f172a;
+  color: #fff;
+}
+
+.ghost-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ghost-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+  justify-self: flex-start;
+}
+
+.ghost-link:hover {
+  text-decoration: underline;
+}
+
+.message {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.message-success {
+  border-color: #22c55e;
+  color: #15803d;
+  background: #ecfdf3;
+}
+
+.message-error {
+  border-color: #ef4444;
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.qr-panel {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  align-items: center;
+}
+
+.qr-image {
+  width: 100%;
+  max-width: 320px;
+  justify-self: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px;
+  background: #fff;
+}
+
+.qr-meta {
+  display: grid;
+  gap: 10px;
+}
+
+.value-label {
+  margin: 0;
+  color: #475569;
+  font-weight: 600;
+}
+
+.value {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-weight: 700;
+  font-size: 20px;
+  color: #0f172a;
+  margin: 0;
+  word-break: break-word;
+}
+
+.hint {
+  margin: 0;
+  color: #475569;
+}
+
+.payload {
+  font-family: "JetBrains Mono", monospace;
+  color: #0f172a;
+  background: #e2e8f0;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.placeholder {
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.transfer-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 16px;
+  border-radius: 12px;
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 32px 16px 48px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
