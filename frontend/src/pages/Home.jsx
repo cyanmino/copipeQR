@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import QRCode from "qrcode";
 import { copyToClipboard } from "../utils/clipboard.js";
+import { buildEmvPayload } from "../utils/emvQr.js";
 
 const MAX_PREVIEW_CHARS = 120;
 
@@ -13,6 +14,7 @@ const messageVariants = {
 function Home() {
   const [inputValue, setInputValue] = useState("");
   const [inputType, setInputType] = useState("alias");
+  const [qrMode, setQrMode] = useState("web"); // "web" | "emv"
   const [qrDataUrl, setQrDataUrl] = useState("");
   const [qrPayload, setQrPayload] = useState("");
   const [displayValue, setDisplayValue] = useState("");
@@ -44,7 +46,14 @@ function Home() {
     setMessage(null);
 
     try {
-      const payload = buildPayloadUrl(inputValue);
+      const payload =
+        qrMode === "emv"
+          ? buildEmvPayload({
+              cbu: inputValue,
+              merchantName: "TRANSFERENCIA",
+              merchantCity: "AR",
+            })
+          : buildPayloadUrl(inputValue);
       const dataUrl = await QRCode.toDataURL(payload, {
         margin: 2,
         width: 320,
@@ -57,7 +66,13 @@ function Home() {
       setQrDataUrl(dataUrl);
       setQrPayload(payload);
       setDisplayValue(inputValue.trim());
-      setMessage({ type: "success", text: "QR generado. Escanéalo o compártelo." });
+      setMessage({
+        type: "success",
+        text:
+          qrMode === "emv"
+            ? "QR interoperable generado. Escanéalo desde tu billetera."
+            : "QR generado. Escanéalo o compártelo.",
+      });
     } catch (error) {
       console.error("QR generation failed", error);
       setMessage({
@@ -112,6 +127,21 @@ function Home() {
             </select>
           </label>
 
+          <label className="field">
+            <span className="field-label">Modo de QR</span>
+            <select
+              value={qrMode}
+              onChange={(e) => {
+                setQrMode(e.target.value);
+                setMessage(null);
+              }}
+              className="input"
+            >
+              <option value="web">QR web (abre página de copia)</option>
+              <option value="emv">QR interoperable (Transferencias 3.0)</option>
+            </select>
+          </label>
+
           <label className="field wide">
             <span className="field-label">Alias o CBU</span>
             <input
@@ -146,16 +176,23 @@ function Home() {
                 Copiar alias/CBU
               </button>
               <p className="hint">
-                El QR contiene esta URL:{" "}
-                <span className="payload" title={qrPayload}>
-                  {previewPayload}
-                </span>
+                {qrMode === "emv"
+                  ? "Escanéalo desde tu billetera (Mercado Pago, Ualá, MODO, banco) usando el lector de QR."
+                  : "El QR contiene esta URL: "}
+                {qrMode === "web" && (
+                  <span className="payload" title={qrPayload}>
+                    {previewPayload}
+                  </span>
+                )}
               </p>
             </div>
           </div>
         ) : (
           <div className="placeholder">
-            <p>Genera tu QR y aparecerá aquí listo para escanear.</p>
+            <p>
+              Genera tu QR y aparecerá aquí listo para escanear. Para mejor compatibilidad de pago,
+              usa el modo “QR interoperable”.
+            </p>
           </div>
         )}
       </section>

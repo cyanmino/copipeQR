@@ -44,16 +44,18 @@ Si el backend usa otro host/puerto, crea un archivo `frontend/.env` con `VITE_AP
 ## Flujo de uso
 
 1. Abre `http://localhost:5173`.
-2. Ingresa tu alias o CBU, elige el tipo y presiona **Generar QR**.
-3. Se muestra el QR, el valor en texto plano y un botón **Copiar alias/CBU**.
-4. Otra persona escanea el QR y se abre `http://localhost:5173/t/<valor>?type=<tipo>`:
-   - Ve el alias/CBU en grande.
-   - Puede copiarlo con el botón **Copiar alias/CBU**.
-   - Sigue la instrucción: “Abre Mercado Pago, ve a ‘Transferir dinero’ y pega este alias/CBU en el campo correspondiente”.
+2. Ingresa tu alias o CBU, elige el tipo y el modo de QR:
+   - QR web: genera un link a `/t/<valor>` para compartir y copiar.
+   - QR interoperable (Transferencias 3.0): genera un payload EMV para CBU/CVU que las billeteras leen con su escáner de QR (monto variable).
+3. Presiona **Generar QR**. Se muestra el QR, el valor en texto plano y un botón **Copiar alias/CBU**.
+4. Otra persona:
+   - Si usas QR web: al escanear abre `/t/<valor>?type=<tipo>`, ve el alias/CBU y copia.
+   - Si usas QR interoperable: escanea desde la app de su billetera/banco (Mercado Pago, Ualá, MODO, etc.) y debería abrir la transferencia con el destinatario cargado; solo ingresa el monto.
 
 ## Personalización del contenido del QR
 
-Actualmente el QR contiene la URL de la ruta `/t/:valor` con un query `type` para mantener el tipo de dato. Si en el futuro Mercado Pago publica un esquema de deep link para abrir la pantalla de transferencia con un alias/CBU prellenado, reemplaza el `payload` en `frontend/src/pages/Home.jsx` por ese deep link y la vista seguirá funcionando para mostrar el valor.
+- QR web: contiene la URL de la ruta `/t/:valor` con un query `type` para mantener el tipo de dato.
+- QR interoperable: usa un payload EMV básico (sin monto) con el CBU/CVU y un identificador de PSP genérico. Si en el futuro Mercado Pago u otra billetera publica un esquema de deep link o un formato específico de EMV, ajusta `buildEmvPayload` en `frontend/src/utils/emvQr.js` y el selector en `frontend/src/pages/Home.jsx`.
 
 ## Endpoints principales (backend)
 
@@ -69,3 +71,4 @@ Actualmente el QR contiene la URL de la ruta `/t/:valor` con un query `type` par
 
 - Genera un QR con `mi.alias.mp`, escanea con el celular y verifica que se abra la ruta `/t/mi.alias.mp` mostrando el botón de copiar.
 - Prueba con un CBU largo para revisar que el texto se mantenga legible en la vista `/t/:valor`.
+- Prueba el modo “QR interoperable” con un CBU/CVU de 22 dígitos y escanea desde la app de tu billetera; debería cargar el destinatario y pedir monto.
